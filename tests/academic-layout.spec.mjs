@@ -28,12 +28,13 @@ test('photographic banner and profile layout work across desktop and mobile widt
       const dimensions = await image.evaluate(e => ({ width: e.naturalWidth, height: e.naturalHeight }));
       expect(dimensions.width / dimensions.height).toBeCloseTo(1.5, 2);
       await expect.poll(() => image.evaluate(e => e.currentSrc)).toContain('site-banner-enhanced-');
+      const heading = page.getByRole('heading', { level: 1 });
+      await expect(heading).toHaveCount(1);
+      const title = await heading.boundingBox();
+      expect(title.y - (box.y + box.height), `${file} at ${width}px`).toBeCloseTo(32, 1);
       if (file === 'index.html') {
         await expect.poll(() => image.evaluate(e => e.currentSrc)).toMatch(/site-banner-enhanced-(1920|3840)\.webp$/);
-        await expect(page.locator('.banner-title')).toHaveText('John S. Lystad');
-        const title = await page.locator('.banner-title').boundingBox();
-        expect(title.y).toBeGreaterThan(box.y + box.height * .1);
-        expect(title.y + title.height).toBeLessThan(box.y + box.height * .5);
+        await expect(heading).toHaveText('John S. Lystad');
       } else {
         const crop = await image.boundingBox();
         expect(Math.abs(crop.y + crop.height * .82 - box.y - box.height)).toBeLessThan(1);
@@ -65,13 +66,47 @@ test('photographic banner and profile layout work across desktop and mobile widt
   }
 });
 
+test('a growing side panel leaves the page title anchored to the photograph', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://**/*', route => route.abort());
+  const panels = [
+    ['index.html', '.home-introduction', 700],
+    ['about.html', '.about-portrait', 780],
+    ['research.html', '.page-index-card', 980],
+    ['code.html', '.page-index-card', 980],
+    ['cv.html', '.page-index-card', 980],
+  ];
+  for (const [file, selector, stackWidth] of panels) {
+    await page.goto(`/${file}`);
+    await page.evaluate(() => document.fonts.ready);
+    const heading = page.locator('h1');
+    const panel = page.locator(selector);
+    const original = await heading.boundingBox();
+    const besideTitle = page.viewportSize().width > stackWidth;
+
+    // Force the panel to outgrow the title column on every page, including the portrait.
+    const initial = await panel.boundingBox();
+    await panel.evaluate(element => { element.style.minHeight = '1600px'; });
+    const expanded = await panel.boundingBox();
+    const title = await heading.boundingBox();
+    expect(expanded.height, file).toBeGreaterThan(initial.height);
+    expect(title.y, file).toBeCloseTo(original.y, 1);
+    if (besideTitle) {
+      expect(initial.y, file).toBeCloseTo(original.y, 1);
+      expect(expanded.y, file).toBeCloseTo(title.y, 1);
+      expect(expanded.x, file).toBeGreaterThanOrEqual(title.x + title.width);
+    } else {
+      expect(expanded.y, file).toBeGreaterThanOrEqual(title.y + title.height);
+    }
+  }
+});
+
 test('profile, contact details and navigation are available without JavaScript', async ({ browser }, info) => {
   test.skip(info.project.name !== 'desktop-1440');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4173/');
-  await expect(page.locator('.banner-title')).toHaveText('John S. Lystad');
-  await expect(page.locator('.academic-profile h2')).toHaveText('John S. Lystad');
+  await expect(page.locator('.academic-profile h1')).toHaveText('John S. Lystad');
   await expect(page.locator('.profile-pages a')).toHaveCount(3);
   await expect(page.locator('.profile-page-card')).toHaveCount(3);
   for (const href of ['research.html', 'code.html', 'cv.html']) {

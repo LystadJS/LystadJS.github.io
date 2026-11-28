@@ -41,8 +41,10 @@
   :is(.section, .essay-section, .research-section, .code-page-section, .project-row) {
     padding-block: var(--space-section) !important;
   }
+  /* Every personal page starts its title one section space below the photograph. */
+  .banner-intro { padding-block-start: var(--space-section) !important; }
   :is(.about-hero, .research-page-hero, .code-page-hero, .cv-page-hero) {
-    padding-block: var(--space-section) var(--space-heading) !important;
+    padding-block-end: var(--space-heading) !important;
   }
   .cv-section { padding-block: var(--space-heading) !important; }
 

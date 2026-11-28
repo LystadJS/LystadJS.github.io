@@ -777,7 +777,7 @@ body[data-page="index"] .correspondence-section .eyebrow::before {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
   gap: 3rem;
-  align-items: end;
+  align-items: start;
 }
 
 .page-hero h1 {
@@ -797,6 +797,8 @@ body[data-page="index"] .correspondence-section .eyebrow::before {
 }
 
 .page-index-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   border-left: 1px solid var(--line-bright);
   padding-left: 1.35rem;
 }
@@ -806,6 +808,7 @@ body[data-page="index"] .correspondence-section .eyebrow::before {
   border-bottom: 1px solid var(--line);
 }
 
+.page-index-card div:first-child { padding-top: 0; }
 .page-index-card div:last-child { border-bottom: 0; }
 
 .page-index-card span {
@@ -992,7 +995,7 @@ code {
 .not-found {
   min-height: calc(100vh - 78px);
   display: grid;
-  place-items: center;
+  place-items: start center;
   text-align: center;
 }
 .not-found h1 {

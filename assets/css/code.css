@@ -15,16 +15,6 @@ body[data-page="code"] .code-card .card-kicker { margin: 0 0 .38rem; font-size: 
 body[data-page="code"] .code-card h3 { margin: 0; font-size: 1.42rem; line-height: 1.08; }
 body[data-page="code"] code { font-size: .72rem; line-height: 1.55; }
 @media (max-width:700px){body[data-page="code"] .code-layout{grid-template-columns:1fr}}
-@media (min-width: 701px) {
-  body[data-page="code"] .page-hero {
-  height: 426px;
-  min-height: 426px;
-  padding-top: 0;
-  padding-bottom: 0;
-  display: flex;
-  align-items: center;
-  }
-}
 body[data-page="code"] .code-hub-link {
   border: 1px solid rgba(87,66,72,.76);
   background:
@@ -216,7 +206,6 @@ body[data-page="code"] .code-page-hero .page-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
   gap: clamp(2rem, 3.8vw, 3.25rem);
-  align-items: end;
 }
 body[data-page="code"] .code-page-hero .kicker {
   margin: 0 0 .7rem;
@@ -246,7 +235,6 @@ body[data-page="code"] .code-page-hero .page-hero-grid > div > p:not(.kicker) {
   line-height: 1.42;
 }
 body[data-page="code"] .page-index-card {
-  align-self: end;
   padding: 1.05rem 1.15rem;
   border: 1px solid rgba(87,66,72,.72);
   background: var(--code-panel-bg);

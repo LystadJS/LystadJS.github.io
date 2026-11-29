@@ -214,6 +214,10 @@ body[data-page="cv"] .cv-timeline-organization > .cv-org-main {
 body[data-page="cv"] .cv-timeline-organization { padding-bottom: 0; }
 /* Research uses the same rail while preserving each project's chart/content grid. */
 body[data-page="research"] .research-projects.document-timeline { margin-left: 0; width: 100%; }
+@media screen and (min-width: 701px) {
+  /* Allow complete words in publication dates and project categories. */
+  body[data-page="research"] .research-projects.document-timeline { --timeline-date-width: 6.5rem; }
+}
 body[data-page="research"] .research-project.document-timeline-entry { padding-block: 0 24px; border: 0; }
 body[data-page="research"] .research-project.document-timeline-entry:last-child { padding-bottom: 0; }
 body[data-page="research"] .document-timeline-date .card-kicker {

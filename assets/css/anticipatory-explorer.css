@@ -61,14 +61,14 @@
 }
 #anticipatory-direction .ae-figure {
   border: 1px solid var(--ae-line);
-  background: linear-gradient(135deg, rgb(from var(--color-line) r g b / .045), transparent 58%), var(--ae-bg);
+  background: linear-gradient(135deg, rgba(87,66,72,.045), transparent 58%), var(--ae-bg);
 }
 #anticipatory-direction .ae-figure { margin: 0; }
 #anticipatory-direction .ae-svg-wrap { padding: .8rem .9rem .7rem; }
 #anticipatory-direction .ae-diagram { display: block; width: 100%; height: auto; overflow: visible; }
 #anticipatory-direction .ae-grid {
   fill: none;
-  stroke: rgb(from var(--color-line) r g b / .28);
+  stroke: rgba(87,66,72,.28);
   stroke-width: .7;
 }
 #anticipatory-direction .ae-axis,
@@ -129,7 +129,7 @@
 #anticipatory-direction .ae-updated-path { fill: none; stroke: var(--ae-adapt); stroke-width: 2.35; stroke-dasharray: 8 5; stroke-linecap: round; }
 #anticipatory-direction .ae-now-point { fill: var(--color-text); stroke: var(--color-panel); stroke-width: 1.6; }
 #anticipatory-direction .ae-window {
-  fill: rgb(from var(--color-emphasis) r g b / .055);
+  fill: rgba(156,56,70,.055);
   stroke: var(--ae-intervene);
   stroke-opacity: .46;
   stroke-dasharray: 4 5;
@@ -164,7 +164,7 @@
 #anticipatory-direction[data-active-stage="forecast"] .ae-hotspot-forecast .ae-stage-dot,
 #anticipatory-direction[data-active-stage="intervene"] .ae-hotspot-intervene .ae-stage-dot,
 #anticipatory-direction[data-active-stage="adapt"] .ae-hotspot-adapt .ae-stage-dot {
-  fill: rgb(from var(--color-text) r g b / .025); stroke: var(--ae-active);
+  fill: rgba(238,233,224,.025); stroke: var(--ae-active);
 }
 #anticipatory-direction[data-active-stage="detect"] .ae-hotspot-detect .ae-stage-label,
 #anticipatory-direction[data-active-stage="forecast"] .ae-hotspot-forecast .ae-stage-label,
@@ -202,7 +202,7 @@
 }
 #anticipatory-direction .ae-footer-note {
   margin-top: 1rem; padding-top: .95rem;
-  border-top: 1px solid rgb(from var(--color-line) r g b / .85);
+  border-top: 1px solid rgba(87,66,72,.85);
 }
 #anticipatory-direction .ae-footer-note p {
   margin: 0; color: var(--ae-copy); font-size: .8rem; line-height: 1.75;
@@ -310,8 +310,8 @@
   width: 18px;
   height: 8px;
   border-top: 0;
-  border: 1px solid rgb(from var(--color-line) r g b / .32);
-  background: rgb(from var(--color-line) r g b / .12);
+  border: 1px solid rgba(87,66,72,.32);
+  background: rgba(87,66,72,.12);
 }
 
 
@@ -334,10 +334,10 @@
   width: min(390px, calc(100% - 2.2rem));
   max-height: calc(100% - 2.2rem);
   overflow: auto;
-  border: 1px solid rgb(from var(--color-muted) r g b / .82);
+  border: 1px solid rgba(176,170,164,.82);
   background:
-    linear-gradient(145deg, rgb(from var(--color-line) r g b / .08), rgb(from var(--color-emphasis) r g b / .035)),
-    rgb(from var(--color-panel) r g b / .97);
+    linear-gradient(145deg, rgba(87,66,72,.08), rgba(156,56,70,.035)),
+    rgba(27,29,32,.97);
   box-shadow: 0 18px 50px rgba(0,0,0,.42);
   backdrop-filter: blur(8px);
 }
@@ -431,7 +431,7 @@
   gap: 1.5rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid rgb(from var(--color-line) r g b / .78);
+  border-top: 1px solid rgba(87,66,72,.78);
 }
 #anticipatory-direction .ae-research-bridge > div {
   min-width: 0;
@@ -469,7 +469,7 @@
 #anticipatory-direction .ae-trajectory {
   grid-column: 1 / -1;
   padding-top: .8rem;
-  border-top: 1px solid rgb(from var(--color-line) r g b / .62);
+  border-top: 1px solid rgba(87,66,72,.62);
 }
 #anticipatory-direction {
   padding-bottom: clamp(2.55rem, 3.8vw, 3.45rem);
@@ -501,10 +501,10 @@ body[data-page="index"] #correspondence {
   align-items: center;
   min-height: 30px;
   padding: .34rem 1.35rem .34rem .52rem;
-  border: 1px solid rgb(from var(--color-line) r g b / .72);
+  border: 1px solid rgba(87,66,72,.72);
   background:
-    linear-gradient(135deg, rgb(from var(--color-text) r g b / .014), rgb(from var(--color-text) r g b / .003)),
-    rgb(from var(--color-panel) r g b / .72);
+    linear-gradient(135deg, rgba(238,233,224,.014), rgba(238,233,224,.003)),
+    rgba(27,29,32,.72);
   color: var(--color-text);
   font-family: var(--sans);
   font-size: .66rem;
@@ -530,20 +530,20 @@ body[data-page="index"] #correspondence {
 }
 
 #anticipatory-direction .ae-popup-method.is-focus {
-  border-color: rgb(from var(--color-emphasis) r g b / .58);
+  border-color: rgba(156,56,70,.58);
   background:
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .09), transparent 78%),
-    rgb(from var(--color-panel) r g b / .78);
+    linear-gradient(90deg, rgba(156,56,70,.09), transparent 78%),
+    rgba(27,29,32,.78);
   color: var(--color-text);
 }
 
 #anticipatory-direction .ae-popup-method:hover,
 #anticipatory-direction .ae-popup-method:focus-visible {
   transform: translateY(-1px);
-  border-color: rgb(from var(--color-emphasis) r g b / .66);
+  border-color: rgba(156,56,70,.66);
   background:
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .13), transparent 80%),
-    rgb(from var(--color-panel) r g b / .88);
+    linear-gradient(90deg, rgba(156,56,70,.13), transparent 80%),
+    rgba(27,29,32,.88);
   color: var(--ae-ink);
   outline: none;
 }

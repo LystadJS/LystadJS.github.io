@@ -11,7 +11,7 @@ test('CV and all navigation links fit without internal scrolling', async ({ page
     await page.evaluate(() => document.fonts.ready);
     const geometry = await page.evaluate(() => {
       const doc = document.querySelector('.cv-layout > .cv-document');
-      const title = document.querySelector('main h1');
+      const title = doc.querySelector('.cv-document-header h2');
       const range = document.createRange(); range.selectNodeContents(title);
       return {
         overflow: document.documentElement.scrollWidth - innerWidth,

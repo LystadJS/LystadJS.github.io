@@ -368,8 +368,8 @@
       zoomOnScroll: false,
       zoomButtons: true,
       regionStyle: {
-        initial: { fill: "var(--color-panel)", stroke: "var(--color-line)", strokeWidth: .45 },
-        hover: { fill: "var(--color-focus)" }
+        initial: { fill: "#211b23", stroke: "#3c303d", strokeWidth: .45 },
+        hover: { fill: "#211b23" }
       },
       onRegionTooltipShow(event, tooltip, code) {
         const item = currentCases()[code];

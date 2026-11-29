@@ -124,7 +124,7 @@ body[data-page] :is(.cv-timeline, .document-timeline, .cv-service-scale)::before
   width: var(--timeline-stroke-width, 1px);
   /* Keep the existing centerline and all markers fixed as stroke width changes. */
   transform: translateX(calc((1px - var(--timeline-stroke-width, 1px)) / 2));
-  background: linear-gradient(to bottom, rgb(from var(--document-accent) r g b / .65) calc(100% - 24px), transparent);
+  background: linear-gradient(to bottom, rgba(156,56,70,.65) calc(100% - 24px), transparent);
   pointer-events: none;
 }
 body[data-page] :is(.cv-timeline-entry, .document-timeline-entry) {
@@ -214,10 +214,6 @@ body[data-page="cv"] .cv-timeline-organization > .cv-org-main {
 body[data-page="cv"] .cv-timeline-organization { padding-bottom: 0; }
 /* Research uses the same rail while preserving each project's chart/content grid. */
 body[data-page="research"] .research-projects.document-timeline { margin-left: 0; width: 100%; }
-@media screen and (min-width: 701px) {
-  /* Allow complete words in publication dates and project categories. */
-  body[data-page="research"] .research-projects.document-timeline { --timeline-date-width: 6.5rem; }
-}
 body[data-page="research"] .research-project.document-timeline-entry { padding-block: 0 24px; border: 0; }
 body[data-page="research"] .research-project.document-timeline-entry:last-child { padding-bottom: 0; }
 body[data-page="research"] .document-timeline-date .card-kicker {
@@ -404,7 +400,7 @@ body[data-page="cv"] #selected-projects .cv-disclosure {
   margin: 0 0 1.25rem;
   border: 1px solid var(--line-bright, var(--color-line));
   border-left: 3px solid var(--document-accent);
-  background: rgb(from var(--document-accent) r g b / .055);
+  background: rgba(156,56,70,.055);
 }
 body[data-page] main :is(.document-copy, .rp-summary p, .cv-bullets li) {
   line-height: 1.55;

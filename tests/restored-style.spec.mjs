@@ -1,25 +1,38 @@
 import { expect, test } from '@playwright/test';
 
-test('portfolio canvas, navigation and inline links use their assigned palette roles', async ({ page }) => {
+test('dark atmospheric surfaces and interactive controls are restored', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/code.html');
-  const body = page.locator('body');
-  await expect(body).toHaveCSS('background-color', 'rgb(7, 7, 7)');
-  await expect(body).toHaveCSS('background-image', 'none');
-  await expect(body).toHaveCSS('color', 'rgb(240, 244, 247)');
-  await expect(page.locator('.signal-console')).toHaveCSS('background-color', 'rgb(44, 50, 56)');
-  const link = page.locator('.page-index-card a');
-  await expect(link).toHaveCSS('color', 'rgb(82, 12, 12)');
-  await expect(link).toHaveCSS('background-color', 'rgb(143, 145, 150)');
-  await link.focus();
-  await expect(link).toHaveCSS('outline-color', 'rgb(143, 145, 150)');
-  await expect(link).toHaveCSS('outline-style', 'solid');
+  await page.route('https://**/*', route => route.abort());
+  await page.goto('/');
+  const surface = await page.locator('body').evaluate(element => {
+    const body = getComputedStyle(element);
+    const grain = getComputedStyle(element, '::before');
+    return { background: body.backgroundImage, grain: grain.backgroundImage,
+      content: grain.content, opacity: parseFloat(grain.opacity), pointerEvents: grain.pointerEvents };
+  });
+  expect(surface.background).toContain('radial-gradient');
+  expect(surface.background).toContain('linear-gradient');
+  expect(surface.grain).toContain('data:image/svg+xml');
+  expect(surface.content).not.toBe('none');
+  expect(surface.opacity).toBeGreaterThan(0);
+  expect(surface.opacity).toBeLessThan(.1);
+  expect(surface.pointerEvents).toBe('none');
+
   const menu = page.locator('.menu-toggle');
   if (await menu.isVisible()) await menu.click();
-  const navLink = page.locator('.site-nav a[data-page="research"]');
-  await navLink.hover();
-  await expect(navLink).toHaveCSS('background-color', 'rgb(143, 145, 150)');
-  await expect(navLink).toHaveCSS('color', 'rgb(7, 7, 7)');
+  const research = page.locator('.site-nav a[data-page="research"]');
+  const navBefore = await research.evaluate(element => getComputedStyle(element).backgroundColor);
+  await research.hover();
+  await expect.poll(() => research.evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe(navBefore);
+  await expect(research).toHaveCSS('color', 'rgb(240, 244, 247)');
+  if (await menu.isVisible()) await menu.click();
+
+  const primary = page.locator('#correspondence .button-primary');
+  await primary.scrollIntoViewIfNeeded();
+  await expect(primary).toHaveCSS('background-image', /linear-gradient/);
+  const borderBefore = await primary.evaluate(element => getComputedStyle(element).borderColor);
+  await primary.hover();
+  await expect.poll(() => primary.evaluate(element => getComputedStyle(element).borderColor)).not.toBe(borderBefore);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
 });
 

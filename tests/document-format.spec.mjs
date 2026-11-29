@@ -8,26 +8,16 @@ test('shared headings, list colors, and compact CV flow', async ({ page }, info)
     await page.evaluate(() => document.fonts.ready);
     const headings = await page.locator('main .document-section-title').evaluateAll(items => items.map(el => {
       const s = getComputedStyle(el), rule = getComputedStyle(el, '::after');
-      return { font:s.fontFamily, transform:s.textTransform, content:rule.content, gradient:rule.backgroundImage,
+      return { font:s.fontFamily, transform:s.textTransform, rule:rule.display, gradient:rule.backgroundImage,
         width:parseFloat(rule.width), headingWidth:el.getBoundingClientRect().width };
     }));
     expect(headings.length, path).toBeGreaterThan(0);
-    if (path === '/cv.html' || path === '/notes/example-note.html') {
-      const marker = await page.locator('main .document-list > li').first().evaluate(item => {
-        const style = getComputedStyle(item, '::before');
-        return { content: style.content, color: style.color };
-      });
-      expect(marker, path).toEqual({ content: '"—"', color: 'rgb(82, 12, 12)' });
-    }
     for (const h of headings) {
       expect(h.font, path).toContain('EB Garamond');
       expect(h.transform).toBe('none');
-      if (path === '/un/') {
-        expect(h.gradient).toContain('linear-gradient');
-        expect(Math.abs(h.width - h.headingWidth), path).toBeLessThanOrEqual(1);
-      } else {
-        expect(h.content).toBe('none');
-      }
+      expect(h.rule).toBe('block');
+      expect(h.gradient).toContain('linear-gradient');
+      expect(Math.abs(h.width - h.headingWidth), path).toBeLessThanOrEqual(1);
     }
   }
   await page.goto('/cv.html');
@@ -42,11 +32,11 @@ test('shared headings, list colors, and compact CV flow', async ({ page }, info)
     };
   });
   expect(colors.title).toBe('rgb(240, 244, 247)');
-  expect(colors.school).toBe('rgb(143, 145, 150)');
-  expect(colors.concentration).toBe('rgb(143, 145, 150)');
+  expect(colors.school).toBe('rgb(176, 170, 164)');
+  expect(colors.concentration).toBe('rgb(176, 170, 164)');
   expect(colors.date).toBe(colors.concentration);
   expect(colors.text).toBe(colors.title);
-  expect(colors.marker).toBe('rgb(82, 12, 12)');
+  expect(colors.marker).toBe('rgb(156, 56, 70)');
   expect(colors.downstreamTitle).toBe(colors.title);
   expect(colors.downstreamText).toBe(colors.text);
   expect(colors.downstreamMarker).toBe(colors.marker);
@@ -59,7 +49,7 @@ test('shared headings, list colors, and compact CV flow', async ({ page }, info)
   await page.locator('#academic-experience').screenshot({path:info.outputPath('academic-format.png')});
 });
 
-test('ongoing timeline markers are filled and eyebrows retain their compact emphasis',async({page})=>{
+test('ongoing timeline markers are filled and eyebrows stay red and compact',async({page})=>{
   await page.goto('/cv.html');
   const markers=await page.locator('.cv-timeline-entry').evaluateAll(items=>items.map(e=>{
     const s=getComputedStyle(e,'::before');
@@ -67,15 +57,15 @@ test('ongoing timeline markers are filled and eyebrows retain their compact emph
   }));
   expect(markers.filter(m=>m.current==='true')).toHaveLength(11);
   for(const m of markers){
-    expect(m.border).toBe('rgb(125, 125, 161)');
-    expect(m.fill).toBe(m.current==='true'?'rgb(125, 125, 161)':'rgb(7, 7, 7)');
+    expect(m.border).toBe('rgb(156, 56, 70)');
+    expect(m.fill).toBe(m.current==='true'?'rgb(156, 56, 70)':'rgb(7, 7, 7)');
     expect(m.shadow).toBe('none');
   }
   const eyebrows=await page.locator('.cv-entry-kicker').evaluateAll(items=>items.map(e=>{
     const s=getComputedStyle(e);return {color:s.color,bottom:s.marginBottom};
   }));
   expect(eyebrows.length).toBeGreaterThan(0);
-  expect(eyebrows.every(e=>e.color==='rgb(125, 125, 161)'&&e.bottom==='4px')).toBe(true);
+  expect(eyebrows.every(e=>e.color==='rgb(156, 56, 70)'&&e.bottom==='4px')).toBe(true);
   await page.goto('/research.html');
   expect(await page.locator('.research-timeline-entry[data-current="true"]').count()).toBe(2);
 });

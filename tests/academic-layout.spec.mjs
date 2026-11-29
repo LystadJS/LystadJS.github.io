@@ -18,6 +18,7 @@ test('photographic banner and profile layout work across desktop and mobile widt
       expect(box.height).toBeCloseTo(file === 'index.html' ? 1000 : Math.min(460, Math.max(210, width * 0.32)), 1);
       const header = page.locator('.site-header');
       expect((await header.boundingBox()).y).toBe(0);
+      // The opaque canvas header was adopted in the November palette migration.
       await expect(header).toHaveCSS('background-color', 'rgb(7, 7, 7)');
       await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 500); });
       expect((await header.boundingBox()).y).toBe(0);
@@ -57,7 +58,8 @@ test('photographic banner and profile layout work across desktop and mobile widt
         const cards = page.locator('.profile-pages .profile-page-card');
         await expect(cards).toHaveCount(3);
         for (const card of await cards.all()) {
-          await expect(card).toBeVisible();
+          await expect(card.locator('svg')).toHaveCount(1);
+          await expect(card.locator('strong')).toBeVisible();
           await expect(card).toHaveAccessibleName(/^(Research & Applied Work|Code & Development|Curriculum Vitae)$/);
           await expect(card).toHaveAttribute('href', /^(research|code|cv)\.html$/);
           const bounds = await card.boundingBox();
@@ -65,7 +67,7 @@ test('photographic banner and profile layout work across desktop and mobile widt
           expect(bounds.x + bounds.width).toBeLessThanOrEqual(profile.x + profile.width + 1);
         }
         await expect(page.locator('.hero-practice-index')).toHaveCount(0);
-        await expect(page.locator('.current-work .console-cursor')).toHaveCount(0);
+        await expect(page.locator('.current-work .console-cursor')).toHaveCount(1);
         await expect(page.locator('.current-work')).toHaveCSS('font-family', /JetBrains Mono/);
         if ([390,1440].includes(width)) await page.screenshot({ path: info.outputPath(`home-${width}.png`) });
       }
@@ -174,6 +176,8 @@ test('current work is a full-line keyboard-accessible project button', async ({ 
   await page.goto('/');
   const work = page.locator('.current-work');
   await expect(work).toHaveAttribute('target', '_blank');
+  await expect(work.locator('.prompt')).toHaveText('>');
+  await expect(work.locator('.console-cursor')).toHaveCSS('animation-name', 'none');
   await work.focus();
   await expect(work).toBeFocused();
   await expect(work).toHaveCSS('outline-style', 'solid');

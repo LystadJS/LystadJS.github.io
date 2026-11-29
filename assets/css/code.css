@@ -16,20 +16,20 @@ body[data-page="code"] .code-card h3 { margin: 0; font-size: 1.42rem; line-heigh
 body[data-page="code"] code { font-size: .72rem; line-height: 1.55; }
 @media (max-width:700px){body[data-page="code"] .code-layout{grid-template-columns:1fr}}
 body[data-page="code"] .code-hub-link {
-  border: 1px solid rgb(from var(--color-line) r g b / .76);
+  border: 1px solid rgba(87,66,72,.76);
   background:
-    linear-gradient(135deg, rgb(from var(--color-emphasis) r g b / .035), rgb(from var(--color-line) r g b / .022)),
-    rgb(from var(--color-panel) r g b / .55);
+    linear-gradient(135deg, rgba(156,56,70,.035), rgba(87,66,72,.022)),
+    rgba(27,29,32,.55);
 }
 body[data-page="code"] a.code-hub-link:hover,
 body[data-page="code"] a.code-hub-link:focus-visible {
   transform: translateY(-1px);
   border-color: var(--color-accent);
   background:
-    linear-gradient(135deg, rgb(from var(--color-emphasis) r g b / .10), rgb(from var(--color-line) r g b / .045)),
-    rgb(from var(--color-panel) r g b / .84);
+    linear-gradient(135deg, rgba(156,56,70,.10), rgba(87,66,72,.045)),
+    rgba(27,29,32,.84);
   box-shadow:
-    inset 2px 0 0 rgb(from var(--color-emphasis) r g b / .45),
+    inset 2px 0 0 rgba(156,56,70,.45),
     0 8px 22px rgba(0,0,0,.16);
   outline: none;
 }
@@ -80,18 +80,18 @@ body[data-page="code"] .code-method-button:focus-visible {
   transform: translateX(2px);
   border-color: var(--color-muted);
   background:
-    linear-gradient(135deg, rgb(from var(--color-emphasis) r g b / .065), rgb(from var(--color-line) r g b / .032)),
-    rgb(from var(--color-panel) r g b / .82);
+    linear-gradient(135deg, rgba(156,56,70,.065), rgba(87,66,72,.032)),
+    rgba(27,29,32,.82);
   outline: none;
 }
 body[data-page="code"] .code-method-button[aria-pressed="true"] {
   border-color: var(--color-accent);
   background:
-    linear-gradient(135deg, rgb(from var(--color-emphasis) r g b / .16), rgb(from var(--color-line) r g b / .055)),
-    rgb(from var(--color-panel) r g b / .94);
+    linear-gradient(135deg, rgba(156,56,70,.16), rgba(87,66,72,.055)),
+    rgba(27,29,32,.94);
   box-shadow:
     inset 2px 0 0 var(--crimson-bright),
-    inset 0 0 18px rgb(from var(--color-emphasis) r g b / .035),
+    inset 0 0 18px rgba(156,56,70,.035),
     0 7px 18px rgba(0,0,0,.15);
   color: var(--paper);
 }
@@ -100,11 +100,11 @@ body[data-page="code"] .code-method-index {
   place-items: center;
   width: 28px;
   min-height: 28px;
-  border-right: 1px solid rgb(from var(--color-line) r g b / .72);
+  border-right: 1px solid rgba(87,66,72,.72);
 }
 body[data-page="code"] .code-method-button[aria-pressed="true"] .code-method-index {
   color: var(--crimson-bright);
-  border-right-color: rgb(from var(--color-emphasis) r g b / .36);
+  border-right-color: rgba(156,56,70,.36);
 }
 body[data-page="code"] .code-method-copy {
   min-width: 0;
@@ -126,7 +126,7 @@ body[data-page="code"] .code-method-copy {
 body[data-page="code"] .driftmapr-section {
   --dm-copy: var(--color-muted);
   --dm-muted: var(--color-muted);
-  --dm-rule: rgb(from var(--color-muted) r g b / .22);
+  --dm-rule: rgba(176,170,164,.22);
 }
 .driftmapr-section *, .driftmapr-section *::before, .driftmapr-section *::after { box-sizing: border-box; }
 .driftmapr-section .code-section-body { min-width: 0; }
@@ -141,13 +141,13 @@ body[data-page="code"] .driftmapr-section {
 .driftmapr-section .dm-problem h3 em { color: var(--color-muted); font-weight: inherit; }
 .driftmapr-section .dm-problem p { margin: 0 0 .85rem; color: var(--dm-copy); font-size: .84rem; line-height: 1.75; }
 .driftmapr-section .dm-problem p:last-child { margin-bottom: 0; }
-.driftmapr-section .dm-alignment { margin: 0; overflow: hidden; border: 1px solid var(--line, var(--color-line)); background: radial-gradient(ellipse at 15% 20%, rgb(from var(--color-line) r g b / .07), transparent 55%), var(--color-panel); }
+.driftmapr-section .dm-alignment { margin: 0; overflow: hidden; border: 1px solid var(--line, var(--color-line)); background: radial-gradient(ellipse at 15% 20%, rgba(87,66,72,.07), transparent 55%), var(--color-panel); }
 .driftmapr-section .dm-figure-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: .85rem 1.1rem; border-bottom: 1px solid var(--dm-rule); color: var(--dm-muted); font: .59rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
 .driftmapr-section .dm-figure-bar span:first-child { color: var(--color-text); }
 .driftmapr-section .dm-alignment svg { display: block; width: 100%; height: auto; padding: .8rem .4rem; }
 .driftmapr-section .dm-diagram-wide { max-width: 900px; margin: 0 auto; }
 .driftmapr-section .dm-diagram-mobile { display: none; }
-.driftmapr-section .as-grid-line { fill: none; stroke: rgb(from var(--color-muted) r g b / .16); stroke-width: 1; }
+.driftmapr-section .as-grid-line { fill: none; stroke: rgba(176,170,164,.16); stroke-width: 1; }
 .driftmapr-section .as-axis-label { fill: var(--color-text); font: 11px var(--mono); letter-spacing: .045em; }
 .driftmapr-section .as-map-cloud { stroke-width: 1.5; }
 .driftmapr-section .as-cloud-one { fill: #a4b9c9; stroke: #a4b9c9; }
@@ -155,7 +155,7 @@ body[data-page="code"] .driftmapr-section {
 .driftmapr-section .as-cloud-overlay { fill: none; stroke: var(--color-line); }
 .driftmapr-section .as-diagram-arrow { fill: var(--color-muted); font: 20px var(--mono); }
 .driftmapr-section .as-residual { fill: none; stroke: var(--color-steel); stroke-width: 1.5; }
-.driftmapr-section .as-uncertainty-ring { fill: rgb(from var(--color-emphasis) r g b / .065); stroke: var(--color-steel); stroke-width: 1; stroke-dasharray: 2 3; }
+.driftmapr-section .as-uncertainty-ring { fill: rgba(142,164,173,.065); stroke: var(--color-steel); stroke-width: 1; stroke-dasharray: 2 3; }
 .driftmapr-section .as-small-chart-note { fill: var(--color-text); font: 11px var(--mono); }
 .driftmapr-section figcaption { padding: .85rem 1.1rem; border-top: 1px solid var(--dm-rule); color: var(--dm-muted); font-size: .73rem; line-height: 1.65; }
 .driftmapr-section .dm-links { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; margin-top: 1.25rem; }
@@ -163,7 +163,7 @@ body[data-page="code"] .driftmapr-section {
 .driftmapr-section .dm-links a:hover { color: var(--color-text); border-bottom-color: var(--color-accent); }
 .driftmapr-section a:focus-visible,
 body[data-page="code"] .page-index-card a[href="#driftmapr"]:focus-visible { outline: 2px solid var(--color-line); outline-offset: 5px; }
-body[data-page="code"] .page-index-card a[href="#driftmapr"] { text-decoration: underline; text-decoration-color: var(--color-link); text-underline-offset: .25em; }
+body[data-page="code"] .page-index-card a[href="#driftmapr"] { text-decoration: underline; text-decoration-color: #805169; text-underline-offset: .25em; }
 @media (max-width: 980px) {
   .driftmapr-section .dm-problem { grid-template-columns: 1fr; gap: 1rem; }
 }
@@ -188,13 +188,13 @@ body[data-page="code"] .page-index-card a[href="#driftmapr"] { text-decoration: 
    Scoped to body[data-page="code"] so shared site assets remain untouched. */
 body[data-page="code"] {
   --code-panel-bg:
-    radial-gradient(circle at 12% 20%, rgb(from var(--color-line) r g b / .08), transparent 48%),
-    linear-gradient(145deg, rgb(from var(--color-text) r g b / .018), rgb(from var(--color-text) r g b / .004)),
-    rgb(from var(--color-panel) r g b / .72);
+    radial-gradient(circle at 12% 20%, rgba(87,66,72,.08), transparent 48%),
+    linear-gradient(145deg, rgba(238,233,224,.018), rgba(238,233,224,.004)),
+    rgba(27,29,32,.72);
   --code-panel-raised:
-    radial-gradient(circle at 14% 18%, rgb(from var(--color-line) r g b / .105), transparent 52%),
-    linear-gradient(145deg, rgb(from var(--color-text) r g b / .022), rgb(from var(--color-text) r g b / .004)),
-    rgb(from var(--color-panel) r g b / .82);
+    radial-gradient(circle at 14% 18%, rgba(87,66,72,.105), transparent 52%),
+    linear-gradient(145deg, rgba(238,233,224,.022), rgba(238,233,224,.004)),
+    rgba(27,29,32,.82);
 }
 body[data-page="code"] main {
   overflow: visible;
@@ -276,7 +276,7 @@ body[data-page="code"] .driftmapr-section .dm-problem,
 body[data-page="code"] .driftmapr-section .dm-alignment {
   border: 1px solid var(--line);
   background: var(--code-panel-bg);
-  box-shadow: inset 0 0 0 1px rgb(from var(--color-text) r g b / .012);
+  box-shadow: inset 0 0 0 1px rgba(238,233,224,.012);
 }
 body[data-page="code"] .code-layout {
   display: grid;
@@ -308,14 +308,14 @@ body[data-page="code"] .code-hub-link {
 body[data-page="code"] .code-hub-link:not(.code-hub-link-muted):hover,
 body[data-page="code"] .code-hub-link:not(.code-hub-link-muted):focus-visible {
   transform: translateY(-2px);
-  border-color: rgb(from var(--color-emphasis) r g b / .48);
+  border-color: rgba(156,56,70,.48);
   background:
-    radial-gradient(circle at 15% 20%, rgb(from var(--color-line) r g b / .13), transparent 54%),
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .055), transparent 76%),
-    rgb(from var(--color-panel) r g b / .74);
+    radial-gradient(circle at 15% 20%, rgba(87,66,72,.13), transparent 54%),
+    linear-gradient(90deg, rgba(156,56,70,.055), transparent 76%),
+    rgba(27,29,32,.74);
   box-shadow:
     0 10px 30px rgba(0,0,0,.18),
-    inset 0 0 0 1px rgb(from var(--color-text) r g b / .018);
+    inset 0 0 0 1px rgba(238,233,224,.018);
   outline: none;
 }
 body[data-page="code"] .code-hub-link strong {
@@ -358,11 +358,11 @@ body[data-page="code"] .signal-console {
   min-width: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 14% 8%, rgb(from var(--color-line) r g b / .07), transparent 42%),
-    rgb(from var(--color-panel) r g b / .88);
+    radial-gradient(circle at 14% 8%, rgba(87,66,72,.07), transparent 42%),
+    rgba(27,29,32,.88);
   box-shadow:
     0 20px 55px rgba(0,0,0,.22),
-    inset 0 0 0 1px rgb(from var(--color-text) r g b / .012);
+    inset 0 0 0 1px rgba(238,233,224,.012);
 }
 body[data-page="code"] .console-bar {
   display: flex;
@@ -373,8 +373,8 @@ body[data-page="code"] .console-bar {
   padding: .7rem .9rem;
   border-bottom: 1px solid var(--line);
   background:
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .025), transparent 68%),
-    rgb(from var(--color-panel) r g b / .72);
+    linear-gradient(90deg, rgba(156,56,70,.025), transparent 68%),
+    rgba(27,29,32,.72);
 }
 body[data-page="code"] .console-title,
 body[data-page="code"] .console-status {
@@ -395,8 +395,8 @@ body[data-page="code"] .console-screen {
   min-height: 500px;
   padding: 1rem 1.05rem 1.15rem;
   background:
-    linear-gradient(180deg, rgb(from var(--color-text) r g b / .008), transparent 18%),
-    rgb(from var(--color-canvas) r g b / .38);
+    linear-gradient(180deg, rgba(238,233,224,.008), transparent 18%),
+    rgba(9,11,13,.38);
 }
 body[data-page="code"] .console-line {
   font-family: var(--mono);
@@ -447,7 +447,7 @@ body[data-page="code"] .code-library-span::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgb(from var(--color-line) r g b / .88), rgb(from var(--color-line) r g b / .12));
+  background: linear-gradient(90deg, rgba(87,66,72,.88), rgba(87,66,72,.12));
 }
 body[data-page="code"] .code-library-hubs {
   padding-bottom: 1.25rem;
@@ -459,7 +459,7 @@ body[data-page="code"] .code-library-index {
 body[data-page="code"] .code-library-group + .code-library-group {
   margin-top: 1.35rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgb(from var(--color-line) r g b / .84);
+  border-top: 1px solid rgba(87,66,72,.84);
 }
 body[data-page="code"] .code-library-group-title {
   display: flex;
@@ -489,10 +489,10 @@ body[data-page="code"] .code-method-button {
   width: 100%;
   min-height: 58px;
   padding: .68rem .76rem;
-  border: 1px solid rgb(from var(--color-line) r g b / .62);
+  border: 1px solid rgba(87,66,72,.62);
   background:
-    linear-gradient(145deg, rgb(from var(--color-text) r g b / .012), rgb(from var(--color-text) r g b / .002)),
-    rgb(from var(--color-panel) r g b / .62);
+    linear-gradient(145deg, rgba(238,233,224,.012), rgba(238,233,224,.002)),
+    rgba(27,29,32,.62);
   color: var(--color-muted);
   text-align: left;
   cursor: pointer;
@@ -506,10 +506,10 @@ body[data-page="code"] .code-method-button:hover,
 body[data-page="code"] .code-method-button:focus-visible,
 body[data-page="code"] .code-method-button[aria-pressed="true"] {
   transform: translateY(-1px);
-  border-color: rgb(from var(--color-emphasis) r g b / .46);
+  border-color: rgba(156,56,70,.46);
   background:
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .065), transparent 80%),
-    rgb(from var(--color-panel) r g b / .78);
+    linear-gradient(90deg, rgba(156,56,70,.065), transparent 80%),
+    rgba(27,29,32,.78);
   color: var(--paper);
   outline: none;
 }
@@ -545,7 +545,7 @@ body[data-page="code"] .code-method-button[aria-pressed="true"] .code-method-cop
 body[data-page="code"] .driftmapr-section {
   --dm-copy: var(--color-muted);
   --dm-muted: var(--color-muted);
-  --dm-rule: rgb(from var(--color-line) r g b / .88);
+  --dm-rule: rgba(87,66,72,.88);
 }
 body[data-page="code"] .driftmapr-section .dm-header {
   max-width: 900px;
@@ -612,8 +612,8 @@ body[data-page="code"] .driftmapr-section .dm-alignment {
   overflow: hidden;
   margin: 0;
   background:
-    radial-gradient(circle at 14% 18%, rgb(from var(--color-line) r g b / .07), transparent 48%),
-    rgb(from var(--color-panel) r g b / .72);
+    radial-gradient(circle at 14% 18%, rgba(87,66,72,.07), transparent 48%),
+    rgba(27,29,32,.72);
 }
 body[data-page="code"] .driftmapr-section .dm-figure-bar {
   padding: .78rem 1rem;
@@ -647,7 +647,7 @@ body[data-page="code"] .driftmapr-section .dm-outlook {
 body[data-page="code"] .driftmapr-section .dm-outlook a {
   color: var(--color-text);
   text-decoration: underline;
-  text-decoration-color: var(--color-link);
+  text-decoration-color: #805169;
   text-underline-offset: .2em;
 }
 body[data-page="code"] .driftmapr-section .dm-links {
@@ -662,7 +662,7 @@ body[data-page="code"] .driftmapr-section .dm-links a {
   justify-content: space-between;
   min-height: 58px;
   padding: .7rem .8rem;
-  border: 1px solid rgb(from var(--color-line) r g b / .72);
+  border: 1px solid rgba(87,66,72,.72);
   background: var(--code-panel-bg);
   color: var(--color-text);
   font-family: var(--sans);
@@ -678,10 +678,10 @@ body[data-page="code"] .driftmapr-section .dm-links a {
 body[data-page="code"] .driftmapr-section .dm-links a:hover,
 body[data-page="code"] .driftmapr-section .dm-links a:focus-visible {
   transform: translateY(-1px);
-  border-color: rgb(from var(--color-emphasis) r g b / .48);
+  border-color: rgba(156,56,70,.48);
   background:
-    linear-gradient(90deg, rgb(from var(--color-emphasis) r g b / .06), transparent 80%),
-    rgb(from var(--color-panel) r g b / .78);
+    linear-gradient(90deg, rgba(156,56,70,.06), transparent 80%),
+    rgba(27,29,32,.78);
   outline: none;
 }
 /* ---------------------------------------------------------------------

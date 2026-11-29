@@ -64,7 +64,7 @@ body[data-page="index"] .hero-note {
   width: min(76vw,900px);
   transform: translateX(-50%);
   pointer-events: none;
-  background: radial-gradient(circle at 38% 44%,rgba(156,56,70,.075),transparent 30rem),radial-gradient(circle at 66% 40%,rgba(87,66,72,.075),transparent 28rem);
+  background: radial-gradient(circle at 38% 44%,rgb(from var(--color-emphasis) r g b / .075),transparent 30rem),radial-gradient(circle at 66% 40%,rgb(from var(--color-line) r g b / .075),transparent 28rem);
   filter: blur(6px);
   opacity: .8;
 }
@@ -74,8 +74,8 @@ body[data-page="index"] .hero-note {
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: linear-gradient(145deg,rgba(238,233,224,.017),transparent 34%),linear-gradient(180deg,rgba(27,29,32,.94),rgba(27,29,32,.98));
-  box-shadow: 0 22px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(238,233,224,.028);
+  background: linear-gradient(145deg,rgb(from var(--color-text) r g b / .017),transparent 34%),linear-gradient(180deg,rgb(from var(--color-panel) r g b / .94),rgb(from var(--color-panel) r g b / .98));
+  box-shadow: 0 22px 70px rgba(0,0,0,.32),inset 0 1px 0 rgb(from var(--color-text) r g b / .028);
 }
 
 .rpm-instrument::before,.rpm-instrument::after {
@@ -88,14 +88,14 @@ body[data-page="index"] .hero-note {
 .rpm-instrument::before {
   inset: 0;
   opacity: .10;
-  background: linear-gradient(rgba(238,233,224,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(238,233,224,.025) 1px,transparent 1px);
+  background: linear-gradient(rgb(from var(--color-text) r g b / .025) 1px,transparent 1px),linear-gradient(90deg,rgb(from var(--color-text) r g b / .025) 1px,transparent 1px);
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom,#000 0%,rgba(0,0,0,.82) 72%,transparent 100%);
 }
 
 .rpm-instrument::after {
   inset: 8px;
-  border: 1px solid rgba(238,233,224,.025);
+  border: 1px solid rgb(from var(--color-text) r g b / .025);
   box-shadow: inset 0 0 55px rgba(0,0,0,.30);
 }
 
@@ -109,7 +109,7 @@ body[data-page="index"] .hero-note {
   gap: 1rem;
   padding: .62rem .9rem .62rem 1rem;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg,rgba(156,56,70,.075),transparent 32%,rgba(87,66,72,.05));
+  background: linear-gradient(90deg,rgb(from var(--color-emphasis) r g b / .075),transparent 32%,rgb(from var(--color-line) r g b / .05));
 }
 
 .rpm-system-label,.rpm-system-state {
@@ -133,9 +133,9 @@ body[data-page="index"] .hero-note {
   height: 1.28rem;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(156,56,70,.36);
+  border: 1px solid rgb(from var(--color-emphasis) r g b / .36);
   color: var(--crimson-bright);
-  background: rgba(156,56,70,.10);
+  background: rgb(from var(--color-emphasis) r g b / .10);
   font-family: var(--sans);
   font-size: .72rem;
   font-weight: 700;
@@ -156,7 +156,7 @@ body[data-page="index"] .hero-note {
   height: 6px;
   border-radius: 50%;
   background: var(--color-muted);
-  box-shadow: 0 0 9px rgba(176,170,164,.46);
+  box-shadow: 0 0 9px rgb(from var(--color-muted) r g b / .46);
 }
 
 .rpm-controls {
@@ -167,8 +167,8 @@ body[data-page="index"] .hero-note {
 .rpm-mode {
   display: inline-flex;
   padding: 3px;
-  border: 1px solid rgba(87,66,72,.72);
-  background: rgba(9,11,13,.62);
+  border: 1px solid rgb(from var(--color-line) r g b / .72);
+  background: rgb(from var(--color-canvas) r g b / .62);
 }
 
 .rpm-mode button {
@@ -276,8 +276,8 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-center .rpm-shape {
-  fill: rgba(156,56,70,.10);
-  stroke: rgba(156,56,70,.72);
+  fill: rgb(from var(--color-emphasis) r g b / .10);
+  stroke: rgb(from var(--color-emphasis) r g b / .72);
   stroke-width: 1.15;
 }
 
@@ -290,29 +290,29 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-method .rpm-shape {
-  fill: rgba(27,29,32,.96);
-  stroke: rgba(87,66,72,.58);
+  fill: rgb(from var(--color-panel) r g b / .96);
+  stroke: rgb(from var(--color-line) r g b / .58);
   stroke-width: 1;
 }
 
 .rpm-method.rpm-primary {
-  filter: drop-shadow(0 0 7px rgba(156,56,70,.12));
+  filter: drop-shadow(0 0 7px rgb(from var(--color-emphasis) r g b / .12));
 }
 
 .rpm-method.rpm-primary .rpm-shape {
-  fill: rgba(156,56,70,.14);
-  stroke: rgba(156,56,70,.90);
+  fill: rgb(from var(--color-emphasis) r g b / .14);
+  stroke: rgb(from var(--color-emphasis) r g b / .90);
   stroke-width: 1.3;
 }
 
 .rpm-problem .rpm-shape {
-  fill: rgba(27,29,32,.94);
-  stroke: rgba(176,170,164,.34);
+  fill: rgb(from var(--color-panel) r g b / .94);
+  stroke: rgb(from var(--color-muted) r g b / .34);
 }
 
 .rpm-question .rpm-shape {
-  fill: rgba(87,66,72,.075);
-  stroke: rgba(87,66,72,.45);
+  fill: rgb(from var(--color-line) r g b / .075);
+  stroke: rgb(from var(--color-line) r g b / .45);
 }
 
 .rpm-layer-question {
@@ -339,7 +339,7 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-node:hover,.rpm-node:focus-visible,.rpm-node.is-active {
-  filter: drop-shadow(0 0 6px rgba(156,56,70,.18));
+  filter: drop-shadow(0 0 6px rgb(from var(--color-emphasis) r g b / .18));
 }
 
 .rpm-node.is-muted {
@@ -351,13 +351,13 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-node.is-active .rpm-shape {
-  fill: rgba(156,56,70,.15);
+  fill: rgb(from var(--color-emphasis) r g b / .15);
   stroke: var(--crimson-bright);
   stroke-width: 1.4;
 }
 
 .rpm-node.is-related .rpm-shape {
-  stroke: rgba(156,56,70,.44);
+  stroke: rgb(from var(--color-emphasis) r g b / .44);
 }
 
 .rpm-detail {
@@ -365,7 +365,7 @@ body[data-page="index"] .hero-note {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: radial-gradient(circle at 50% 0%,rgba(87,66,72,.055),transparent 15rem),linear-gradient(180deg,rgba(27,29,32,.88),rgba(27,29,32,.93));
+  background: radial-gradient(circle at 50% 0%,rgb(from var(--color-line) r g b / .055),transparent 15rem),linear-gradient(180deg,rgb(from var(--color-panel) r g b / .88),rgb(from var(--color-panel) r g b / .93));
 }
 
 .rpm-detail-head {
@@ -386,7 +386,7 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-detail-block {
-  border-bottom: 1px solid rgba(87,66,72,.72);
+  border-bottom: 1px solid rgb(from var(--color-line) r g b / .72);
 }
 
 .rpm-detail-label {
@@ -414,7 +414,7 @@ body[data-page="index"] .hero-note {
   width: 4px;
   height: 4px;
   background: var(--crimson);
-  box-shadow: 0 0 5px rgba(156,56,70,.28);
+  box-shadow: 0 0 5px rgb(from var(--color-emphasis) r g b / .28);
 }
 
 .rpm-chips {
@@ -423,9 +423,9 @@ body[data-page="index"] .hero-note {
 }
 
 .rpm-chip {
-  border: 1px solid rgba(87,66,72,.72);
+  border: 1px solid rgb(from var(--color-line) r g b / .72);
   color: var(--color-muted);
-  background: rgba(238,233,224,.012);
+  background: rgb(from var(--color-text) r g b / .012);
   font-family: var(--mono);
 }
 
@@ -649,7 +649,7 @@ body[data-page="index"] .hero {
 }
 
 .rpm-map-wrap {
-  background: radial-gradient(circle at 50% 48%,rgba(156,56,70,.036),transparent 15rem),radial-gradient(circle at 54% 42%,rgba(87,66,72,.028),transparent 31rem),rgba(9,11,13,.13);
+  background: radial-gradient(circle at 50% 48%,rgb(from var(--color-emphasis) r g b / .036),transparent 15rem),radial-gradient(circle at 54% 42%,rgb(from var(--color-line) r g b / .028),transparent 31rem),rgb(from var(--color-canvas) r g b / .13);
 }
 
 .rpm-map-wrap::before {
@@ -673,16 +673,16 @@ body[data-page="index"] .hero {
 }
 
 .rpm-cluster-halo ellipse {
-  fill: rgba(238,233,224,.002);
-  stroke: rgba(176,170,164,.10);
+  fill: rgb(from var(--color-text) r g b / .002);
+  stroke: rgb(from var(--color-muted) r g b / .10);
   stroke-width: 1;
   stroke-dasharray: 3 9;
   vector-effect: non-scaling-stroke;
 }
 
 .rpm-cluster-halo.is-related ellipse {
-  fill: rgba(156,56,70,.012);
-  stroke: rgba(156,56,70,.24);
+  fill: rgb(from var(--color-emphasis) r g b / .012);
+  stroke: rgb(from var(--color-emphasis) r g b / .24);
 }
 
 .rpm-cluster-halo.is-muted {
@@ -760,36 +760,36 @@ body[data-page="index"] .hero {
 }
 
 .rpm-kind-method .rpm-shape {
-  fill: rgba(27,29,32,.92);
-  stroke: rgba(238,233,224,.60);
+  fill: rgb(from var(--color-panel) r g b / .92);
+  stroke: rgb(from var(--color-text) r g b / .60);
 }
 
 .rpm-kind-pillar .rpm-shape {
-  fill: rgba(156,56,70,.15);
-  stroke: rgba(156,56,70,.86);
+  fill: rgb(from var(--color-emphasis) r g b / .15);
+  stroke: rgb(from var(--color-emphasis) r g b / .86);
   stroke-width: 1.2;
 }
 
 .rpm-kind-question .rpm-shape {
-  fill: rgba(238,233,224,.005);
-  stroke: rgba(176,170,164,.44);
+  fill: rgb(from var(--color-text) r g b / .005);
+  stroke: rgb(from var(--color-muted) r g b / .44);
   stroke-dasharray: 3 3;
 }
 
 .rpm-kind-project:hover .rpm-shape,.rpm-kind-project:focus-visible .rpm-shape,.rpm-kind-project.is-active .rpm-shape {
-  fill: rgba(156,56,70,.10);
+  fill: rgb(from var(--color-emphasis) r g b / .10);
   stroke: var(--crimson-bright);
 }
 
 .rpm-kind-core .rpm-shape,.rpm-kind-core.is-active .rpm-shape {
-  fill: rgba(156,56,70,.12);
-  stroke: rgba(156,56,70,.88);
+  fill: rgb(from var(--color-emphasis) r g b / .12);
+  stroke: rgb(from var(--color-emphasis) r g b / .88);
   stroke-width: 1.2;
 }
 
 .rpm-primary .rpm-shape {
-  fill: rgba(27,29,32,.94);
-  stroke: rgba(238,233,224,.72);
+  fill: rgb(from var(--color-panel) r g b / .94);
+  stroke: rgb(from var(--color-text) r g b / .72);
   stroke-width: 1.15;
 }
 
@@ -798,12 +798,12 @@ body[data-page="index"] .hero {
 }
 
 .rpm-network-node.is-active:not(.rpm-kind-core) .rpm-shape {
-  fill: rgba(156,56,70,.12);
+  fill: rgb(from var(--color-emphasis) r g b / .12);
   stroke: var(--crimson-bright);
 }
 
 .rpm-network-node.is-related .rpm-shape {
-  stroke: rgba(156,56,70,.58);
+  stroke: rgb(from var(--color-emphasis) r g b / .58);
 }
 
 .rpm-network-node.is-muted {
@@ -853,12 +853,12 @@ body[data-page="index"] .hero {
 
 .rpm-mode button.is-active {
   color: var(--paper);
-  background: rgba(238,233,224,.035);
-  box-shadow: inset 0 0 0 1px rgba(238,233,224,.055);
+  background: rgb(from var(--color-text) r g b / .035);
+  box-shadow: inset 0 0 0 1px rgb(from var(--color-text) r g b / .055);
 }
 
 .rpm-mode button:hover,.rpm-mode button:focus-visible {
-  background: rgba(238,233,224,.02);
+  background: rgb(from var(--color-text) r g b / .02);
 }
 
 .rpm-symbol-pillar,.rpm-symbol-method,.rpm-symbol-domain,.rpm-symbol-question,.rpm-symbol-project {
@@ -972,20 +972,20 @@ a.rpm-chip {
 
 a.rpm-chip:hover,a.rpm-chip:focus-visible {
   color: var(--paper);
-  border-color: rgba(156,56,70,.52);
-  background: rgba(156,56,70,.08);
+  border-color: rgb(from var(--color-emphasis) r g b / .52);
+  background: rgb(from var(--color-emphasis) r g b / .08);
   outline: none;
 }
 
 .rpm-work-link {
   color: var(--color-muted);
   text-decoration: none;
-  border-bottom: 1px solid rgba(156,56,70,.20);
+  border-bottom: 1px solid rgb(from var(--color-emphasis) r g b / .20);
 }
 
 .rpm-work-link:hover,.rpm-work-link:focus-visible {
   color: var(--paper);
-  border-bottom-color: rgba(156,56,70,.62);
+  border-bottom-color: rgb(from var(--color-emphasis) r g b / .62);
   outline: none;
 }
 
@@ -1002,7 +1002,7 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
 
 .rpm-mobile-content a:hover,.rpm-mobile-content a:focus-visible {
   color: var(--paper);
-  border-color: rgba(156,56,70,.52);
+  border-color: rgb(from var(--color-emphasis) r g b / .52);
   outline: none;
 }
 
@@ -1029,19 +1029,19 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
 }
 
 .rpm-kind-specific_method .rpm-shape {
-  fill: rgba(238,233,224,.010);
-  stroke: rgba(238,233,224,.42);
+  fill: rgb(from var(--color-text) r g b / .010);
+  stroke: rgb(from var(--color-text) r g b / .42);
   stroke-width: .75;
   transition: none !important;
 }
 
 .rpm-kind-specific_method:hover .rpm-shape,.rpm-kind-specific_method:focus-visible .rpm-shape,.rpm-kind-specific_method.is-active .rpm-shape {
-  fill: rgba(156,56,70,.13);
+  fill: rgb(from var(--color-emphasis) r g b / .13);
   stroke: var(--crimson-bright);
 }
 
 .rpm-kind-specific_method.is-related .rpm-shape {
-  stroke: rgba(156,56,70,.52);
+  stroke: rgb(from var(--color-emphasis) r g b / .52);
 }
 
 .rpm-specific-method-label {
@@ -1049,14 +1049,14 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
 }
 
 .rpm-kind-domain .rpm-shape {
-  fill: rgba(238,233,224,.007);
-  stroke: rgba(238,233,224,.44);
+  fill: rgb(from var(--color-text) r g b / .007);
+  stroke: rgb(from var(--color-text) r g b / .44);
   stroke-width: 1;
 }
 
 .rpm-kind-project .rpm-shape {
-  fill: rgba(238,233,224,.018);
-  stroke: rgba(238,233,224,.56);
+  fill: rgb(from var(--color-text) r g b / .018);
+  stroke: rgb(from var(--color-text) r g b / .56);
   stroke-width: 1;
 }
 
@@ -1075,7 +1075,7 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
   grid-template-columns: 1fr;
   min-height: 44px;
   padding: .62rem 1rem;
-  background: rgba(27,29,32,.92);
+  background: rgb(from var(--color-panel) r g b / .92);
 }
 
 .rpm-footer-legend {
@@ -1108,9 +1108,9 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
   width: min(390px, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
   overflow: auto;
-  border: 1px solid rgba(176,170,164,.82);
-  background: linear-gradient(145deg, rgba(87,66,72,.08), rgba(156,56,70,.035)),
-    rgba(27,29,32,.97);
+  border: 1px solid rgb(from var(--color-muted) r g b / .82);
+  background: linear-gradient(145deg, rgb(from var(--color-line) r g b / .08), rgb(from var(--color-emphasis) r g b / .035)),
+    rgb(from var(--color-panel) r g b / .97);
   box-shadow: 0 18px 50px rgba(0,0,0,.42);
   backdrop-filter: blur(8px);
 }
@@ -1162,13 +1162,13 @@ a.rpm-chip:hover,a.rpm-chip:focus-visible {
   font-size: .52rem;
   letter-spacing: .045em;
   text-decoration: none;
-  border-bottom: 1px solid rgba(156,56,70,.28);
+  border-bottom: 1px solid rgb(from var(--color-emphasis) r g b / .28);
 }
 
 .rpm-detail-link:hover,
 .rpm-detail-link:focus-visible {
   color: var(--paper);
-  border-bottom-color: rgba(156,56,70,.72);
+  border-bottom-color: rgb(from var(--color-emphasis) r g b / .72);
   outline: none;
 }
 
@@ -1218,7 +1218,7 @@ body[data-page="index"] .hero-note {
   gap: 0;
   margin: .9rem 0 0;
   padding: .65rem 0 0;
-  border-top: 1px solid rgba(87,66,72,.66);
+  border-top: 1px solid rgb(from var(--color-line) r g b / .66);
 }
 
 .rpm-project-meta[hidden] {
@@ -1251,12 +1251,12 @@ body[data-page="index"] .hero-note {
 .rpm-project-meta a {
   color: var(--color-text);
   text-decoration: none;
-  border-bottom: 1px solid rgba(156,56,70,.26);
+  border-bottom: 1px solid rgb(from var(--color-emphasis) r g b / .26);
 }
 
 .rpm-project-meta a:hover,.rpm-project-meta a:focus-visible {
   color: var(--paper);
-  border-bottom-color: rgba(156,56,70,.66);
+  border-bottom-color: rgb(from var(--color-emphasis) r g b / .66);
   outline: none;
 }
 

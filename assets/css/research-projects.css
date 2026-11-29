@@ -128,7 +128,7 @@ body[data-page="research"] .research-figure {
   margin: 0;
   border: 1px solid var(--line);
   background: var(--research-panel-bg);
-  box-shadow: inset 0 0 0 1px rgba(238,233,224,.012);
+  box-shadow: inset 0 0 0 1px rgb(from var(--color-text) r g b / .012);
 }
 body[data-page="research"] .rp-figure-bar {
   display: flex;

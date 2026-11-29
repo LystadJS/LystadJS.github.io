@@ -14,16 +14,6 @@ body[data-page="research"] .research-page-hero p:not(.kicker) {
   margin: 0;
   line-height: 1.55;
 }
-@media (min-width: 701px) {
-  body[data-page="research"] .page-hero {
-  height: 426px;
-  min-height: 426px;
-  padding-top: 0;
-  padding-bottom: 0;
-  display: flex;
-  align-items: center;
-  }
-}
 /* Research & Applied Work page
    Visual reconciliation with the current About/Code page system.
    Scoped to body[data-page="research"] so shared assets remain untouched. */
@@ -43,7 +33,6 @@ body[data-page="research"] .research-page-hero .page-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
   gap: clamp(2rem, 3.8vw, 3.25rem);
-  align-items: end;
 }
 body[data-page="research"] .research-page-hero .kicker {
   margin: 0 0 .7rem;
@@ -73,7 +62,6 @@ body[data-page="research"] .research-page-hero .page-hero-grid > div > p:not(.ki
   line-height: 1.42;
 }
 body[data-page="research"] .page-index-card {
-  align-self: end;
   padding: 1.05rem 1.15rem;
   border: 1px solid rgba(87,66,72,.72);
   background: var(--research-panel-bg);

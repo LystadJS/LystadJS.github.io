@@ -202,11 +202,6 @@ body[data-page="code"] main {
 /* ---------------------------------------------------------------------
    Hero — same hierarchy, spacing, and serif-led typography as About.
    --------------------------------------------------------------------- */
-body[data-page="code"] .code-page-hero .page-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
-  gap: clamp(2rem, 3.8vw, 3.25rem);
-}
 body[data-page="code"] .code-page-hero .kicker {
   margin: 0 0 .7rem;
   color: var(--crimson-bright);
@@ -233,53 +228,6 @@ body[data-page="code"] .code-page-hero .page-hero-grid > div > p:not(.kicker) {
   font-family: var(--sans);
   font-size: clamp(1.2rem, 1.65vw, 1.55rem);
   line-height: 1.42;
-}
-body[data-page="code"] .page-index-card {
-  padding: 1.05rem 1.15rem;
-  border: 1px solid rgba(87,66,72,.72);
-  background: var(--code-panel-bg);
-  box-shadow:
-    inset 0 0 0 1px rgba(238,233,224,.012),
-    0 12px 32px rgba(0,0,0,.15);
-}
-body[data-page="code"] .page-index-card div {
-  display: grid;
-  grid-template-columns: minmax(92px, .72fr) minmax(0, 1.28fr);
-  gap: .85rem;
-  align-items: baseline;
-  padding: .7rem 0;
-  border-top: 1px solid rgba(87,66,72,.46);
-}
-body[data-page="code"] .page-index-card div:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-body[data-page="code"] .page-index-card div:last-child {
-  padding-bottom: 0;
-}
-body[data-page="code"] .page-index-card div > span {
-  color: var(--crimson-bright);
-  font-family: var(--mono);
-  font-size: .54rem;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-body[data-page="code"] .page-index-card strong,
-body[data-page="code"] .page-index-card strong a {
-  color: var(--color-text);
-  font-family: var(--sans);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.18;
-}
-body[data-page="code"] .page-index-card strong a {
-  text-decoration: none;
-}
-body[data-page="code"] .page-index-card strong a:hover,
-body[data-page="code"] .page-index-card strong a:focus-visible {
-  color: var(--paper);
 }
 /* ---------------------------------------------------------------------
    Sections — shared numeric index rail and About-style section rhythm.
@@ -740,15 +688,6 @@ body[data-page="code"] .driftmapr-section .dm-links a:focus-visible {
    Responsive behavior — mirrors About breakpoints.
    --------------------------------------------------------------------- */
 @media (max-width: 980px) {
-  body[data-page="code"] .code-page-hero .page-hero-grid {
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  }
-
-  body[data-page="code"] .page-index-card {
-  max-width: 540px;
-  }
-
   body[data-page="code"] .code-layout {
   grid-template-columns: 1fr;
   align-items: start;
@@ -771,15 +710,6 @@ body[data-page="code"] .driftmapr-section .dm-links a:focus-visible {
   }
 }
 @media (max-width: 640px) {
-
-  body[data-page="code"] .page-index-card {
-  padding: .95rem 1rem;
-  }
-
-  body[data-page="code"] .page-index-card div {
-  grid-template-columns: 1fr;
-  gap: .2rem;
-  }
 
   body[data-page="code"] .code-library-panel {
   padding: 1rem;

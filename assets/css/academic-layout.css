@@ -25,6 +25,12 @@ body[data-page="index"] #content { scroll-margin-top: 64px; }
 .header-inner { min-height: 64px; }
 .brand-name { font-family: var(--serif); }
 .banner-intro h1 { line-height: .88; overflow-wrap: anywhere; }
+@media screen {
+  /* The H1 starts at the CV offset. Its eyebrow wraps upward into the space above it. */
+  .banner-heading { display: grid; grid-template-rows: 0 auto; position: relative; }
+  .banner-heading > .kicker { align-self: end; }
+  body:is([data-page="notes"], [data-page="404"]) main { overflow: visible; }
+}
 /* Fade the title row in place so either column can enter view first. */
 :is(.page-hero-grid, .about-hero-grid) > .reveal-pending,
 .academic-profile.reveal-pending, .home-introduction.reveal-pending { transform: none; }

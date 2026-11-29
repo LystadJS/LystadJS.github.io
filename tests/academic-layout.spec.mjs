@@ -32,6 +32,15 @@ test('photographic banner and profile layout work across desktop and mobile widt
       await expect(heading).toHaveCount(1);
       const title = await heading.boundingBox();
       expect(title.y - (box.y + box.height), `${file} at ${width}px`).toBeCloseTo(32, 1);
+      if (['research.html', 'code.html', '404.html', 'notes/example-note.html'].includes(file)) {
+        const eyebrow = page.locator('.banner-heading > .kicker:has(+ h1)');
+        const label = await eyebrow.boundingBox();
+        expect(title.y - (label.y + label.height), `${file} eyebrow at ${width}px`).toBeCloseTo(4, 1);
+        expect(await eyebrow.evaluate(element => {
+          const { left, top, width } = element.getBoundingClientRect();
+          return document.elementFromPoint(left + width / 2, top + 1) === element;
+        }), `${file} eyebrow is unclipped at ${width}px`).toBe(true);
+      }
       if (file === 'index.html') {
         await expect.poll(() => image.evaluate(e => e.currentSrc)).toMatch(/site-banner-enhanced-(1920|3840)\.webp$/);
         await expect(heading).toHaveText('John S. Lystad');
@@ -64,6 +73,30 @@ test('photographic banner and profile layout work across desktop and mobile widt
       }
     }
   }
+});
+
+test('Research and Code use the CV panel layout for Updated and Current Work', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('https://**/*', route => route.abort());
+  const panel = page.locator('.page-index-card');
+  const panelStyle = () => panel.evaluate(element => {
+    const style = getComputedStyle(element);
+    const box = element.getBoundingClientRect();
+    return {
+      left: box.left, width: box.width, border: style.borderInlineStart,
+      topBorder: style.borderTopWidth, padding: style.padding,
+      background: style.background, shadow: style.boxShadow,
+      rowLayout: getComputedStyle(element.firstElementChild).display,
+    };
+  });
+  await page.goto('/cv.html');
+  const cvStyle = await panelStyle();
+  for (const file of ['research.html', 'code.html']) {
+    await page.goto(`/${file}`);
+    await expect(panel.locator('div > span')).toHaveText(['Updated', 'Current Work']);
+    expect(await panelStyle(), file).toEqual(cvStyle);
+  }
+  await expect(panel.getByRole('link', { name: 'driftmapR' })).toHaveAttribute('href', '#driftmapr');
 });
 
 test('a growing side panel leaves the page title anchored to the photograph', async ({ page }) => {

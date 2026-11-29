@@ -6,7 +6,7 @@ Interior personal pages use a shorter banner: `clamp(210px, 32vw, 460px)`, reduc
 
 Only `body[data-page="index"]` uses a full-screen banner (`100svh`, with `100vh` fallback). Its responsive image sizes account for viewport height as well as width, keeping the tall mobile crop sharp. Its navigation overlays the image and remains fixed during scrolling.
 
-On all seven personal pages, the H1 starts 32px below the photograph, matching the Curriculum Vitae page. The homepage uses the profile name as its H1. Information alongside a heading starts at the same height and grows downward. Labels follow their headings, and narrow layouts keep the heading first.
+On all seven personal pages, the H1 starts 32px below the photograph, matching the Curriculum Vitae page. The homepage uses the profile name as its H1. Eyebrows sit above the H1 and wrap upward. The Research and Code panels use the CV layout for their Updated and Current Work rows. Each panel starts level with the H1 and stacks below the introduction on narrow screens.
 
 The homepage profile, introduction, research sections and footer use the existing IntersectionObserver reveal enhancement. Sections fade into view as they enter the viewport. Content remains visible without JavaScript, unsupported observation APIs, or when reduced motion is requested. The down-arrow is an ordinary anchor to the page content and works without JavaScript.
 
